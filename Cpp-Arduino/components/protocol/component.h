@@ -3,9 +3,8 @@
 
 class Component {
     Link& link;
-    proto::Type type;
     uint8_t pin;
 protected:
-    Component(Link& l, proto::Type t, uint8_t p) : link(l), type(t), pin(p) {}
-    void send(uint8_t value) { link.send(proto::make(type, pin, value)); }
+    Component(Link& l, uint8_t p) : link(l), pin(p) {}
+    void send(proto::Type t, int16_t value) { link.send(proto::make(t, pin, value)); }
 };

@@ -3,6 +3,6 @@
 
 class ServoMotor : Component {
 public:
-    ServoMotor(Link& 1, uint8_t pin) : Component(1, proto::SERVO, pin) {}
-    void write(uint8_t angle) { send(angle > 180 ? 180 : angle); }
+    ServoMotor(Link& l, uint8_t pin) : Component(l, pin) {}
+    void write(uint8_t angle) { send(proto::SERVO, angle > 180 ? 180 : angle); }
 };
